@@ -3,20 +3,20 @@
   "name": "Anirudh Bharadwaj Ramesh",
   "accent": "#d7ff3c",
   "roles": [
-    "ML engineer in the making",
+    "AI, ML & data science",
     "biomedical NLP",
-    "MSc @ Liverpool"
+    "MSc Advanced Data Science & AI @ Liverpool"
   ],
   "chips": [
     "@Anirudh2002",
-    "open to AI and ML roles"
+    "open to AI, ML and data science roles"
   ],
   "headlines": [
     "I teach machines to read biology papers.",
     "Fine tuning BioBERT on virus host interactions.",
     "Next up: LLMs, RAG and agents."
   ],
-  "about": "MSc student at the University of Liverpool. My dissertation fine tunes BioBERT to find viruses and hosts in research papers and work out how they interact. Before that I built a CNN that spots plant diseases from a photo of a leaf, and this year I've been running Spark, OpenMP and MPI jobs on the Barkla HPC cluster.",
+  "about": "MSc Advanced Data Science and AI student at the University of Liverpool. My dissertation fine tunes BioBERT to find viruses and hosts in research papers and work out how they interact. Before that I built a CNN that spots plant diseases from a photo of a leaf, and this year I've been running Spark, OpenMP and MPI jobs on the Barkla HPC cluster.",
   "now": "fine tuning BioBERT and learning LLM agents.",
   "links": [
     {
@@ -34,8 +34,8 @@
     {
       "kind": "guides",
       "label": "Email",
-      "handle": "say hi",
-      "url": "mailto:anirudhbharadwaj2002@gmail.com"
+      "handle": "anirudhinuk@gmail.com",
+      "url": "mailto:anirudhinuk@gmail.com"
     }
   ],
   "work_subtitle": "things I built",
@@ -51,18 +51,129 @@
       "description": "Full stack portal to search and explore student projects across academic years."
     }
   ],
-  "tools": [
-    "py",
-    "pytorch",
-    "tensorflow",
-    "sklearn",
-    "opencv",
-    "anaconda",
-    "c",
-    "cpp",
-    "java",
-    "linux",
-    "git",
-    "docker"
+  "facts": [
+    [
+      "name",
+      "Anirudh Bharadwaj Ramesh"
+    ],
+    [
+      "course",
+      "MSc Advanced Data Science & AI"
+    ],
+    [
+      "university",
+      "University of Liverpool"
+    ],
+    [
+      "based in",
+      "United Kingdom"
+    ],
+    [
+      "focus",
+      "Biomedical NLP, ML, data science"
+    ],
+    [
+      "looking for",
+      "AI, ML & data science roles"
+    ],
+    [
+      "contact",
+      "anirudhinuk@gmail.com"
+    ]
+  ],
+  "tool_groups": [
+    {
+      "name": "Languages",
+      "items": [
+        "Python",
+        "SQL",
+        "HTML",
+        "CSS",
+        "JavaScript (beginner)"
+      ]
+    },
+    {
+      "name": "ML & NLP",
+      "items": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "TensorFlow",
+        "Keras",
+        "scikit-learn",
+        "OpenCV",
+        "BioBERT",
+        "PubMedBERT",
+        "SciBERT",
+        "NER",
+        "Relation extraction",
+        "Text classification"
+      ]
+    },
+    {
+      "name": "Data science",
+      "items": [
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "NetworkX",
+        "Data cleaning",
+        "Feature engineering",
+        "Visualisation",
+        "Model evaluation"
+      ]
+    },
+    {
+      "name": "Big data & HPC",
+      "items": [
+        "Spark",
+        "OpenMP",
+        "MPI",
+        "Barkla HPC"
+      ]
+    },
+    {
+      "name": "Engineering & tools",
+      "items": [
+        "FastAPI",
+        "PostgreSQL",
+        "Streamlit",
+        "Git",
+        "GitHub",
+        "pytest",
+        "Jupyter Notebook",
+        "Google Colab",
+        "VS Code",
+        "AWS",
+        "Azure AI"
+      ]
+    }
+  ],
+  "trajectory": [
+    {
+      "when": "undergrad",
+      "short": "undergrad",
+      "title": "Bachelor of Engineering",
+      "place": ""
+    },
+    {
+      "when": "now",
+      "short": "MSc",
+      "title": "MSc Advanced Data Science & AI",
+      "place": "University of Liverpool",
+      "here": true
+    },
+    {
+      "when": "next",
+      "short": "first AI role",
+      "title": "First AI role",
+      "place": ""
+    },
+    {
+      "when": "someday",
+      "short": "the dream",
+      "title": "The dream",
+      "place": ""
+    }
   ]
 }

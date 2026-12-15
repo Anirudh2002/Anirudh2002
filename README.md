@@ -1,19 +1,23 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Anirudh Bharadwaj Ramesh. ML engineer in the making / biomedical NLP / MSc @ Liverpool.">
+  <img src="assets/hero.svg" width="100%" alt="Anirudh Bharadwaj Ramesh. AI, ML &amp; data science / biomedical NLP / MSc Advanced Data Science &amp; AI @ Liverpool.">
 </p>
 
 <p align="center">
-  <img src="assets/about.svg" width="100%" alt="I teach machines to read biology papers. Fine tuning BioBERT on virus host interactions. Next up: LLMs, RAG and agents. MSc student at the University of Liverpool. My dissertation fine tunes BioBERT to find viruses and hosts in research papers and work out how they interact. Before that I built a CNN that spots plant diseases from a photo of a leaf, and this year I&#x27;ve been running Spark, OpenMP and MPI jobs on the Barkla HPC cluster. Right now: fine tuning BioBERT and learning LLM agents.">
+  <img src="assets/about.svg" width="100%" alt="I teach machines to read biology papers. Fine tuning BioBERT on virus host interactions. Next up: LLMs, RAG and agents. MSc Advanced Data Science and AI student at the University of Liverpool. My dissertation fine tunes BioBERT to find viruses and hosts in research papers and work out how they interact. Before that I built a CNN that spots plant diseases from a photo of a leaf, and this year I&#x27;ve been running Spark, OpenMP and MPI jobs on the Barkla HPC cluster. Right now: fine tuning BioBERT and learning LLM agents.">
 </p>
 
 <p align="center">
-  <img src="me/pixel.svg" width="45%" alt="Pixel art portrait of me">
+  <img src="me/card.svg" width="100%" alt="Photo of Anirudh Bharadwaj Ramesh. name: Anirudh Bharadwaj Ramesh. course: MSc Advanced Data Science &amp; AI. university: University of Liverpool. based in: United Kingdom. focus: Biomedical NLP, ML, data science. looking for: AI, ML &amp; data science roles. contact: anirudhinuk@gmail.com">
+</p>
+
+<p align="center">
+  <img src="assets/trajectory.svg" width="100%" alt="My trajectory: undergrad, Bachelor of Engineering; then now, MSc Advanced Data Science &amp; AI University of Liverpool; then next, First AI role; then someday, The dream. A boy runs from my undergrad to my MSc and on toward my first AI role.">
 </p>
 
 <p align="center">
   <a href="https://github.com/Anirudh2002"><img src="assets/link-1.svg" width="32%" alt="GitHub Anirudh2002"></a>
   <a href="https://www.linkedin.com/in/anirudh-bharadwaj-ramesh/"><img src="assets/link-2.svg" width="32%" alt="LinkedIn in/anirudh-bharadwaj-ramesh"></a>
-  <a href="mailto:anirudhbharadwaj2002@gmail.com"><img src="assets/link-3.svg" width="32%" alt="Email say hi"></a>
+  <a href="mailto:anirudhinuk@gmail.com"><img src="assets/link-3.svg" width="32%" alt="Email anirudhinuk@gmail.com"></a>
 </p>
 
 <p align="center">
@@ -26,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/tools.svg" width="100%" alt="Tools I use: py, pytorch, tensorflow, sklearn, opencv, anaconda, c, cpp, java, linux, git, docker">
+  <img src="assets/tools.svg" width="100%" alt="Tools I use. Languages: Python, SQL, HTML, CSS, JavaScript (beginner). ML &amp; NLP: PyTorch, Hugging Face Transformers, TensorFlow, Keras, scikit-learn, OpenCV, BioBERT, PubMedBERT, SciBERT, NER, Relation extraction, Text classification. Data science: Pandas, NumPy, Matplotlib, Seaborn, NetworkX, Data cleaning, Feature engineering, Visualisation, Model evaluation. Big data &amp; HPC: Spark, OpenMP, MPI, Barkla HPC. Engineering &amp; tools: FastAPI, PostgreSQL, Streamlit, Git, GitHub, pytest, Jupyter Notebook, Google Colab, VS Code, AWS, Azure AI">
 </p>
 
 <p align="center">

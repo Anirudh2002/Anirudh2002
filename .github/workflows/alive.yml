@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["profile.json", "scripts/runner.py", ".github/workflows/alive.yml", "scripts/pixel_me.py", "*.png"]
+    paths: ["profile.json", "scripts/runner.py", ".github/workflows/alive.yml", "scripts/extras.py", "me/photo.jpg"]
 
 permissions:
   contents: write
@@ -29,13 +29,6 @@ jobs:
       - name: Build the panels from profile.json
         run: python3 /tmp/skill/github-profile/github-profile-alive/build.py profile.json .
 
-      - name: Pixel art of me
-        run: |
-          python3 -m pip install -q --break-system-packages pillow
-          photo=$(ls *.png 2>/dev/null | head -n 1)
-          mkdir -p me
-          if [ -n "$photo" ]; then python3 scripts/pixel_me.py "$photo" me/pixel.svg --accent "#d7ff3c"; fi
-
       - name: Swap the fish for my runner
         run: |
           rm -f .github/workflows/profile.yml scripts/fish.py
@@ -44,15 +37,13 @@ jobs:
           md = open("README.md").read()
           md = md.replace("profile/fish.svg", "profile/runner.svg")
           md = re.sub(r'alt="Fish tank:[^"]*"', 'alt="A little boy runs across my contribution graph chasing a streak flame, lighting up every day with contributions. Updated daily."', md)
-          # my pixel portrait, small and on its own
-          import os
-          if os.path.exists("me/pixel.svg"):
-              pic = '<p align="center">\n  <img src="me/pixel.svg" width="45%" alt="Pixel art portrait of me">\n</p>'
-              parts = md.split("\n\n")
-              parts.insert(2, pic)  # right after the about panel
-              md = "\n\n".join(parts)
           open("README.md", "w").write(md)
           PY
+
+      - name: My panels (photo, tools, red and yellow touches)
+        run: |
+          python3 -m pip install -q --break-system-packages pillow
+          python3 scripts/extras.py /tmp/skill/github-profile/github-profile-alive profile.json .
 
       - name: 3D city with stats
         run: python3 scripts/city.py ${{ github.repository_owner }} profile/city-3d.svg --accent "#d7ff3c"

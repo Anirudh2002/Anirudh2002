@@ -10,9 +10,9 @@ import sys
 
 from PIL import Image
 
-COLS = 46             # pixels across the portrait
-CELL = 8              # size of one pixel on screen
-COLOURS = 24          # palette size
+COLS = 72             # pixels across the portrait
+CELL = 5              # size of one pixel on screen
+COLOURS = 40          # palette size
 ACCENT = "#d7ff3c"
 MONO = 'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"'
 
@@ -22,16 +22,18 @@ def sprite(path):
     bbox = im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
     im = im.crop(bbox)
     w, h = im.size
-    im = im.crop((int(w * 0.12), 0, int(w * 0.88), int(h * 0.36)))  # head and shoulders
+    im = im.crop((int(w * 0.18), 0, int(w * 0.82), int(h * 0.33)))  # head and shoulders
     # a touch more contrast and colour so the face reads at sprite size
     from PIL import ImageEnhance
-    rgb_part = ImageEnhance.Color(ImageEnhance.Contrast(im.convert("RGB")).enhance(1.12)).enhance(1.0)
+    from PIL import ImageFilter
+    base = im.convert("RGB").filter(ImageFilter.UnsharpMask(radius=3, percent=140, threshold=2))
+    rgb_part = ImageEnhance.Contrast(base).enhance(1.1)
     rgb_part.putalpha(im.getchannel("A"))
     im = rgb_part
     rows = round(COLS * im.height / im.width)
-    small = im.resize((COLS, rows), Image.LANCZOS)
+    small = im.resize((COLS, rows), Image.BOX)
     alpha = small.getchannel("A")
-    rgb = small.convert("RGB").quantize(COLOURS, method=Image.MAXCOVERAGE).convert("RGB")
+    rgb = small.convert("RGB").quantize(COLOURS, method=Image.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
     grid = []
     for y in range(rows):
         row = []
@@ -53,7 +55,7 @@ def render(grid, accent):
          '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161c4e"/><stop offset=".55" stop-color="#0b1030"/><stop offset="1" stop-color="#060a16"/></linearGradient>'
          '<pattern id="pd" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity=".06"/></pattern>'
          f'<radialGradient id="halo"><stop offset="0" stop-color="{accent}" stop-opacity=".22"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>'
-         f'<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0"/><stop offset=".5" stop-color="{accent}" stop-opacity=".18"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient>'
+         f'<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0"/><stop offset=".5" stop-color="{accent}" stop-opacity=".07"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient>'
          f'<clipPath id="pc"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>',
          f'<g clip-path="url(#pc)"><rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#pd)"/>',
          f'<circle cx="{W / 2}" cy="{oy + sh * .45}" r="{sw * .62}" fill="url(#halo)"/>',
@@ -63,7 +65,7 @@ def render(grid, accent):
     # the sprite: one <rect> per run of same coloured pixels in a row
     o.append('<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.4s" begin="2.2s" repeatCount="indefinite"/>')
     for y, row in enumerate(grid):
-        begin = 0.2 + y * 0.035
+        begin = 0.2 + y * 0.025
         o.append(f'<g opacity="0"><set attributeName="opacity" to="1" begin="{begin:.2f}s" fill="freeze"/>')
         x = 0
         while x < cols:
@@ -80,7 +82,7 @@ def render(grid, accent):
     o.append('</g>')
 
     # scanline sweeping over the sprite, and a pixel floor
-    o.append(f'<rect x="{ox - 10}" y="{oy}" width="{sw + 20}" height="26" fill="url(#scan)" opacity=".0">'
+    o.append(f'<rect x="{ox - 10}" y="{oy}" width="{sw + 20}" height="14" fill="url(#scan)" opacity=".0">'
              f'<animate attributeName="y" values="{oy - 26};{oy + sh}" dur="3.2s" begin="2.4s" repeatCount="indefinite"/>'
              f'<set attributeName="opacity" to="1" begin="2.4s"/></rect>')
     fy = oy + sh + 6

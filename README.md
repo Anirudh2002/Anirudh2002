@@ -25,7 +25,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Anirudh2002/PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL"><img src="assets/project-1.svg" width="49%" alt="PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL: A CNN based on AlexNet that spots plant diseases from a single photo of a leaf."></a>
+  <a href="https://github.com/Anirudh2002/virus-host-interaction-extraction"><img src="assets/project-1.svg" width="49%" alt="virus-host-interaction-extraction: MSc dissertation: finding virus-host infection and resistance in biomedical papers with NLP."></a>
+  <a href="https://github.com/Anirudh2002/PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL"><img src="assets/project-2.svg" width="49%" alt="PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL: A CNN based on AlexNet that spots plant diseases from a single photo of a leaf."></a>
 </p>
 
 <p align="center">

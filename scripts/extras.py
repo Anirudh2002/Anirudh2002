@@ -22,6 +22,43 @@ def load_build(folder):
     return build
 
 
+def terminal(b, A, commands):
+    """A tiny terminal: window bar, a prompt, and commands that type out, pause and erase in turn."""
+    MONO = b.MONO
+    fs, ch = 22, 13.3          # font size and monospace glyph width
+    prompt = "anirudh ~ $"
+    px, py = 64, 104           # prompt baseline
+    cx = px + len(prompt) * ch + 14
+    slot = 5.0
+    T = slot * len(commands)
+    defs, texts = "", ""
+    cur_k, cur_v = [], []
+    for i, cmd in enumerate(commands):
+        w = len(cmd) * ch
+        s0 = i / len(commands)
+        f = lambda t: s0 + t / len(commands)          # slot-relative time -> 0..1
+        k = [0, f(.06), f(.45), f(.82), f(.94), 1]
+        defs += (f'<clipPath id="ty{i}"><rect x="{cx - 2}" y="{py - 26}" height="36" width="0">'
+                 f'<animate attributeName="width" values="0;0;{w + 4:.0f};{w + 4:.0f};0;0" keyTimes="{";".join(f"{x:.4f}" for x in k)}" dur="{T}s" repeatCount="indefinite"/></rect></clipPath>')
+        texts += f'<text x="{cx}" y="{py}" fill="#e8e8ef" clip-path="url(#ty{i})">{b.esc(cmd)}</text>'
+        cur_k += [f(.06), f(.45), f(.82), f(.94)]
+        cur_v += [cx, cx + w + 3, cx + w + 3, cx]
+    kk = [0] + cur_k + [1]
+    vv = [cx] + cur_v + [cx]
+    # keyTimes must be strictly increasing
+    pairs = sorted(dict(zip(kk, vv)).items())
+    ktimes = ";".join(f"{k:.4f}" for k, _ in pairs)
+    xs = ";".join(f"{v:.1f}" for _, v in pairs)
+    dots = "".join(f'<circle cx="{px + 6 + i * 20}" cy="52" r="6" fill="{c}" fill-opacity=".85"/>' for i, c in enumerate([A, b.CYAN, b.VIOLET]))
+    body = (f'{dots}<text x="{px + 70}" y="57" {MONO} font-size="14" fill="#8f9bc4">zsh · anirudh@liverpool</text>'
+            f'<line x1="{px}" y1="72" x2="{px + 560}" y2="72" stroke="#ffffff" stroke-opacity=".08"/>'
+            f'<g {MONO} font-size="{fs}"><text x="{px}" y="{py}"><tspan fill="{A}">anirudh</tspan><tspan fill="{b.CYAN}"> ~</tspan><tspan fill="#e8e8ef"> $</tspan></text>{texts}'
+            f'<rect x="{cx}" y="{py - 20}" width="11" height="24" fill="{A}">'
+            f'<animate attributeName="x" values="{xs}" keyTimes="{ktimes}" dur="{T}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></g>')
+    return defs, body
+
+
 def hero(b, p, A):
     W, H = 1200, 400
     name = p["name"]
@@ -49,8 +86,7 @@ def hero(b, p, A):
                       f'<circle cx="{x + 24}" cy="322" r="6" fill="#3ddc84"><animate attributeName="r" values="6;9;6" dur="1.6s" repeatCount="indefinite"/></circle>'
                       f'<text x="{x + 40}" y="328" fill="#ffffff">{b.esc(chip)}</text>')
         x += w + 14
-    cmd = "whoami"
-    cw = len(cmd) * 15.4
+    tdefs, tbody = terminal(b, A, p.get("commands") or ["whoami"])
     MONO, esc = b.MONO, b.esc
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(name)}. {esc(roles)}.">
 {b.FONTS}<defs>{b.BG}{b.BLUR}<clipPath id="card"><rect width="{W}" height="{H}" rx="22"/></clipPath>
@@ -60,13 +96,11 @@ def hero(b, p, A):
 <stop offset=".6" stop-color="{RED}"><animate attributeName="offset" values="-.15;1.25" dur="4.5s" repeatCount="indefinite"/></stop>
 <stop offset=".68" stop-color="#ffffff"><animate attributeName="offset" values="-.1;1.3" dur="4.5s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#ffffff"/></linearGradient>
 <linearGradient id="rule" x1="0" x2="1"><stop offset="0" stop-color="{YELLOW}"><animate attributeName="stop-color" values="{YELLOW};{RED};{YELLOW}" dur="3s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="{RED}"><animate attributeName="stop-color" values="{RED};{YELLOW};{RED}" dur="3s" repeatCount="indefinite"/></stop></linearGradient>
-<clipPath id="typed"><rect x="122" y="70" height="40" width="0"><animate attributeName="width" values="0;0;{cw};{cw};0" keyTimes="0;.08;.3;.9;1" dur="7s" repeatCount="indefinite"/></rect></clipPath></defs>
+{tdefs}</defs>
 <g clip-path="url(#card)"><rect width="{W}" height="{H}" fill="url(#bg)"/>
 {b.blob(180, 60, 170, b.VIOLET, 60, 40, 11)}{b.blob(980, 330, 190, "#1aa6c4", -70, -30, 13)}{b.blob(560, 430, 140, YELLOW, 50, -50, 9)}{b.blob(1150, 40, 130, RED, -40, 30, 10)}
 <rect width="{W}" height="{H}" fill="url(#dots)"/>
-<g {MONO} font-size="25"><text x="64" y="98" fill="{A}">~ $</text><text x="124" y="98" fill="#e8e8ef" clip-path="url(#typed)">{cmd}</text>
-<rect x="124" y="76" width="13" height="28" fill="{A}"><animate attributeName="x" values="124;124;{126 + cw};{126 + cw};124" keyTimes="0;.08;.3;.9;1" dur="7s" repeatCount="indefinite"/>
-<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></g>
+{tbody}
 <text x="60" y="208" class="sg" font-size="{ns}" letter-spacing="-2" fill="url(#name)">{esc(name)}</text>
 <rect x="64" y="226" width="120" height="4" rx="2" fill="url(#rule)"/>
 <text x="64" y="270" class="sg5" font-size="{rs}" fill="#c9c9d3">{role_svg}</text>

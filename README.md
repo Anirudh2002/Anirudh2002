@@ -26,7 +26,6 @@
 
 <p align="center">
   <a href="https://github.com/Anirudh2002/PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL"><img src="assets/project-1.svg" width="49%" alt="PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL: A CNN based on AlexNet that spots plant diseases from a single photo of a leaf."></a>
-  <a href="https://github.com/Anirudh2002/-Academic-Project-Finder-Portal"><img src="assets/project-2.svg" width="49%" alt="-Academic-Project-Finder-Portal: Full stack portal to search and explore student projects across academic years."></a>
 </p>
 
 <p align="center">

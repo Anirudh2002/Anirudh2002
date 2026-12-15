@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="me/pixel.svg" width="38%" alt="Pixel art portrait of me">
+  <img src="me/pixel.svg" width="45%" alt="Pixel art portrait of me">
 </p>
 
 <p align="center">

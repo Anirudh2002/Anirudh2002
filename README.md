@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Anirudh Bharadwaj. ML engineer in the making / biomedical NLP / MSc @ Liverpool.">
+  <img src="assets/hero.svg" width="100%" alt="Anirudh Bharadwaj Ramesh. ML engineer in the making / biomedical NLP / MSc @ Liverpool.">
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Anirudh2002"><img src="assets/link-1.svg" width="32%" alt="GitHub Anirudh2002"></a>
-  <a href="https://huggingface.co/anirudh282002"><img src="assets/link-2.svg" width="32%" alt="Hugging Face anirudh282002"></a>
+  <a href="https://www.linkedin.com/in/anirudh-bharadwaj-ramesh/"><img src="assets/link-2.svg" width="32%" alt="LinkedIn in/anirudh-bharadwaj-ramesh"></a>
   <a href="mailto:anirudhbharadwaj2002@gmail.com"><img src="assets/link-3.svg" width="32%" alt="Email say hi"></a>
 </p>
 

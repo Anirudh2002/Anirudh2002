@@ -1,0 +1,73 @@
+name: Profile alive
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # every day at 00:30 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["profile.json", "scripts/runner.py", ".github/workflows/alive.yml", "me/**", "*.png"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-alive
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the github-profile-alive skill (pinned)
+        run: |
+          git clone -q https://github.com/Yadavbalbir/sudoengineer-resources /tmp/skill
+          git -C /tmp/skill checkout -q 09b22bd677559a69616f3244c65a824c75a0e529
+
+      - name: Build the panels from profile.json
+        run: python3 /tmp/skill/github-profile/github-profile-alive/build.py profile.json .
+
+      - name: Swap the fish for my runner
+        run: |
+          rm -f .github/workflows/profile.yml scripts/fish.py
+          python3 - <<'PY'
+          import re
+          md = open("README.md").read()
+          md = md.replace("profile/fish.svg", "profile/runner.svg")
+          md = re.sub(r'alt="Fish tank:[^"]*"', 'alt="A little boy runs across my contribution graph chasing a streak flame, lighting up every day with contributions. Updated daily."', md)
+          # my picture, small and on its own (from me/ or a png in the repo root)
+          import glob
+          pics = sorted(glob.glob("me/*.png") + glob.glob("me/*.gif") + glob.glob("me/*.webp") + glob.glob("me/*.jpg") + glob.glob("*.png"))
+          if pics:
+              pic = f'<p align="center">\n  <img src="{pics[0]}" width="200" alt="3D me">\n</p>'
+              parts = md.split("\n\n")
+              parts.insert(2, pic)  # right after the about panel
+              md = "\n\n".join(parts)
+          open("README.md", "w").write(md)
+          PY
+
+      - name: 3D city with stats
+        run: python3 scripts/city.py ${{ github.repository_owner }} profile/city-3d.svg --accent "#d7ff3c"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Boy chasing the streak
+        run: python3 scripts/runner.py ${{ github.repository_owner }} profile/runner.svg --accent "#d7ff3c"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clear out the old terminal profile files
+        run: |
+          git rm -q -r --ignore-unmatch data contrib-heatmap.svg info-card.svg ascii-portrait.svg \
+            scripts/fetch_contributions.py scripts/render_heatmap_svg.py scripts/make_info_card.py \
+            scripts/make_ascii_svg.py scripts/prep_photo.py scripts/requirements.txt
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets profile scripts .gitignore
+          git commit -m "Update profile panels, city and runner" || exit 0
+          git push

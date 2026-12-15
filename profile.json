@@ -45,10 +45,6 @@
       "description": "A CNN based on AlexNet that spots plant diseases from a single photo of a leaf.",
       "language": "Jupyter Notebook",
       "language_color": "#DA5B0B"
-    },
-    {
-      "repo": "-Academic-Project-Finder-Portal",
-      "description": "Full stack portal to search and explore student projects across academic years."
     }
   ],
   "facts": [

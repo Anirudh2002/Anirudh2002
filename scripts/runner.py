@@ -64,27 +64,42 @@ def boy(stride):
 
 
 def flame(cur, best):
-    count = cur if cur else best
-    word = "day streak" if cur else "best streak"
+    label = f"{cur}d streak" if cur else f"best {best}d"
     flicker = '<animateTransform attributeName="transform" type="scale" values="1 1;.92 1.08;1.05 .95;1 1" dur=".6s" repeatCount="indefinite"/>'
-    # the streak count sits in a glowing circle beside the flame, with a ring spinning round it
-    size = 17 if count < 100 else 14
     return (f'<g><g>{flicker}'
             f'<path d="M0 -26 C9 -16 11 -9 8 -2 C6 3 -6 3 -8 -2 C-11 -9 -6 -14 -3 -20 C-2 -14 0 -12 2 -11 C3 -16 2 -21 0 -26 Z" fill="#ff7a2f"/>'
             f'<path d="M0 -15 C5 -10 5 -5 3 -1 C1 2 -3 2 -4 -1 C-6 -5 -3 -8 0 -15 Z" fill="#ffd23f"/></g>'
-            f'<g transform="translate(40 -12)">'
-            f'<circle r="20" fill="#ff9a4d" fill-opacity=".12" stroke="#ff9a4d" stroke-opacity=".75" stroke-width="2">'
-            f'<animate attributeName="r" values="19;21;19" dur="1.6s" repeatCount="indefinite"/></circle>'
-            f'<circle r="25" fill="none" stroke="#ffd23f" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 9">'
-            f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></circle>'
-            f'<text y="6" {MONO} font-size="{size}" font-weight="800" fill="#ffffff" text-anchor="middle">{count}</text>'
-            f'<text y="-32" {MONO} font-size="9.5" font-weight="700" fill="#ffb36b" text-anchor="middle">{word}</text></g></g>')
+            f'<rect x="-40" y="-50" width="80" height="18" rx="9" fill="#ffffff" fill-opacity=".1" stroke="#ff9a4d" stroke-opacity=".6"/>'
+            f'<text x="0" y="-37" {MONO} font-size="11" font-weight="700" fill="#ffb36b" text-anchor="middle">{label}</text></g>')
+
+
+BADGE = 150  # room on the right for the streak circle
+
+
+def badge(cx, cy, cur, best):
+    """Big fixed circle with the streak count, sitting beside the grid."""
+    count = cur if cur else best
+    word = "day streak" if cur else "best streak"
+    size = 40 if count < 100 else 32
+    return (f'<g transform="translate({cx} {cy})">'
+            f'<circle r="58" fill="url(#glow)"/>'
+            f'<circle r="46" fill="#ff9a4d" fill-opacity=".1" stroke="#ff9a4d" stroke-opacity=".8" stroke-width="3">'
+            f'<animate attributeName="stroke-opacity" values=".8;.4;.8" dur="2s" repeatCount="indefinite"/></circle>'
+            f'<circle r="55" fill="none" stroke="#ffd23f" stroke-opacity=".75" stroke-width="2" stroke-dasharray="8 12">'
+            f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="8s" repeatCount="indefinite"/></circle>'
+            f'<g transform="translate(0 -55)"><g transform="scale(.75)">'
+            f'<path d="M0 -26 C9 -16 11 -9 8 -2 C6 3 -6 3 -8 -2 C-11 -9 -6 -14 -3 -20 C-2 -14 0 -12 2 -11 C3 -16 2 -21 0 -26 Z" fill="#ff7a2f"/>'
+            f'<path d="M0 -15 C5 -10 5 -5 3 -1 C1 2 -3 2 -4 -1 C-6 -5 -3 -8 0 -15 Z" fill="#ffd23f"/>'
+            f'<animateTransform attributeName="transform" type="scale" values=".75 .75;.69 .81;.79 .71;.75 .75" dur=".6s" repeatCount="indefinite"/></g></g>'
+            f'<text y="{size * .36:.0f}" {MONO} font-size="{size}" font-weight="800" fill="#ffffff" text-anchor="middle">{count}</text>'
+            f'<text y="76" {MONO} font-size="12" font-weight="700" fill="#ffb36b" text-anchor="middle">{word}</text></g>')
 
 
 def render(weeks, total):
     cells = palette(ACCENT)
     n = len(weeks)
-    W = GX * 2 + n * P - (P - S)
+    grid_w = n * P - (P - S)
+    W = GX * 2 + grid_w + BADGE
     grid_bottom = GY + 7 * P - (P - S)
     lane = grid_bottom + 52
     H = lane + 54
@@ -142,6 +157,7 @@ def render(weeks, total):
                  f'<animateTransform attributeName="transform" type="translate" {move}/></g>')
     o.append(f'<g><g transform="scale(1.3)">{boy(stride)}</g><animateTransform attributeName="transform" type="translate" {move}/></g>')
 
+    o.append(badge(GX + grid_w + BADGE / 2 + 4, GY + 3.5 * P + 4, cur, best))
     o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/streak-chaser</text>')
     o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#8f9bc4" text-anchor="end">he lights up every day I ship. the streak keeps running.</text>')
     o.append(f'<text x="{GX}" y="{H - 16}" {MONO} font-size="12" fill="#8f9bc4">{active} active days · {total:,} contributions · streak {cur}d · best {best}d</text>')

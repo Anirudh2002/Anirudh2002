@@ -64,13 +64,21 @@ def boy(stride):
 
 
 def flame(cur, best):
-    label = f"{cur}d streak" if cur else f"best {best}d"
+    count = cur if cur else best
+    word = "day streak" if cur else "best streak"
     flicker = '<animateTransform attributeName="transform" type="scale" values="1 1;.92 1.08;1.05 .95;1 1" dur=".6s" repeatCount="indefinite"/>'
+    # the streak count sits in a glowing circle beside the flame, with a ring spinning round it
+    size = 17 if count < 100 else 14
     return (f'<g><g>{flicker}'
             f'<path d="M0 -26 C9 -16 11 -9 8 -2 C6 3 -6 3 -8 -2 C-11 -9 -6 -14 -3 -20 C-2 -14 0 -12 2 -11 C3 -16 2 -21 0 -26 Z" fill="#ff7a2f"/>'
             f'<path d="M0 -15 C5 -10 5 -5 3 -1 C1 2 -3 2 -4 -1 C-6 -5 -3 -8 0 -15 Z" fill="#ffd23f"/></g>'
-            f'<rect x="-40" y="-50" width="80" height="18" rx="9" fill="#ffffff" fill-opacity=".1" stroke="#ff9a4d" stroke-opacity=".6"/>'
-            f'<text x="0" y="-37" {MONO} font-size="11" font-weight="700" fill="#ffb36b" text-anchor="middle">{label}</text></g>')
+            f'<g transform="translate(40 -12)">'
+            f'<circle r="20" fill="#ff9a4d" fill-opacity=".12" stroke="#ff9a4d" stroke-opacity=".75" stroke-width="2">'
+            f'<animate attributeName="r" values="19;21;19" dur="1.6s" repeatCount="indefinite"/></circle>'
+            f'<circle r="25" fill="none" stroke="#ffd23f" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 9">'
+            f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></circle>'
+            f'<text y="6" {MONO} font-size="{size}" font-weight="800" fill="#ffffff" text-anchor="middle">{count}</text>'
+            f'<text y="-32" {MONO} font-size="9.5" font-weight="700" fill="#ffb36b" text-anchor="middle">{word}</text></g></g>')
 
 
 def render(weeks, total):

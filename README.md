@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/trajectory.svg" width="100%" alt="My trajectory: undergrad, Bachelor of Engineering; then now, MSc Advanced Data Science &amp; AI University of Liverpool; then next, First AI role; then someday, The dream. A boy runs from my undergrad to my MSc and on toward my first AI role.">
+  <img src="assets/trajectory.svg" width="100%" alt="My trajectory: undergrad, Bachelor of Engineering Dayananda Sagar College of Engineering; then now, MSc Advanced Data Science &amp; AI University of Liverpool; then next, First AI role; then someday, The dream. A boy runs from my undergrad to my MSc and on toward my first AI role.">
 </p>
 
 <p align="center">

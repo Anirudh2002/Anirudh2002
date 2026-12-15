@@ -47,7 +47,7 @@ jobs:
           # my pixel portrait, small and on its own
           import os
           if os.path.exists("me/pixel.svg"):
-              pic = '<p align="center">\n  <img src="me/pixel.svg" width="38%" alt="Pixel art portrait of me">\n</p>'
+              pic = '<p align="center">\n  <img src="me/pixel.svg" width="45%" alt="Pixel art portrait of me">\n</p>'
               parts = md.split("\n\n")
               parts.insert(2, pic)  # right after the about panel
               md = "\n\n".join(parts)

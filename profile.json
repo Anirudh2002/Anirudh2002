@@ -41,6 +41,12 @@
   "work_subtitle": "things I built",
   "projects": [
     {
+      "repo": "virus-host-interaction-extraction",
+      "description": "MSc dissertation: finding virus-host infection and resistance in biomedical papers with NLP.",
+      "language": "Python",
+      "language_color": "#3572A5"
+    },
+    {
       "repo": "PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL",
       "description": "A CNN based on AlexNet that spots plant diseases from a single photo of a leaf.",
       "language": "Jupyter Notebook",

@@ -1,9 +1,16 @@
 {
   "username": "Anirudh2002",
-  "name": "Anirudh Bharadwaj",
+  "name": "Anirudh Bharadwaj Ramesh",
   "accent": "#d7ff3c",
-  "roles": ["ML engineer in the making", "biomedical NLP", "MSc @ Liverpool"],
-  "chips": ["@Anirudh2002", "open to AI and ML roles"],
+  "roles": [
+    "ML engineer in the making",
+    "biomedical NLP",
+    "MSc @ Liverpool"
+  ],
+  "chips": [
+    "@Anirudh2002",
+    "open to AI and ML roles"
+  ],
   "headlines": [
     "I teach machines to read biology papers.",
     "Fine tuning BioBERT on virus host interactions.",
@@ -12,14 +19,50 @@
   "about": "MSc student at the University of Liverpool. My dissertation fine tunes BioBERT to find viruses and hosts in research papers and work out how they interact. Before that I built a CNN that spots plant diseases from a photo of a leaf, and this year I've been running Spark, OpenMP and MPI jobs on the Barkla HPC cluster.",
   "now": "fine tuning BioBERT and learning LLM agents.",
   "links": [
-    {"kind": "github", "label": "GitHub", "handle": "Anirudh2002", "url": "https://github.com/Anirudh2002"},
-    {"kind": "website", "label": "Hugging Face", "handle": "anirudh282002", "url": "https://huggingface.co/anirudh282002"},
-    {"kind": "guides", "label": "Email", "handle": "say hi", "url": "mailto:anirudhbharadwaj2002@gmail.com"}
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "handle": "Anirudh2002",
+      "url": "https://github.com/Anirudh2002"
+    },
+    {
+      "kind": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/anirudh-bharadwaj-ramesh",
+      "url": "https://www.linkedin.com/in/anirudh-bharadwaj-ramesh/"
+    },
+    {
+      "kind": "guides",
+      "label": "Email",
+      "handle": "say hi",
+      "url": "mailto:anirudhbharadwaj2002@gmail.com"
+    }
   ],
   "work_subtitle": "things I built",
   "projects": [
-    {"repo": "PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL", "description": "A CNN based on AlexNet that spots plant diseases from a single photo of a leaf.", "language": "Jupyter Notebook", "language_color": "#DA5B0B"},
-    {"repo": "-Academic-Project-Finder-Portal", "description": "Full stack portal to search and explore student projects across academic years."}
+    {
+      "repo": "PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL",
+      "description": "A CNN based on AlexNet that spots plant diseases from a single photo of a leaf.",
+      "language": "Jupyter Notebook",
+      "language_color": "#DA5B0B"
+    },
+    {
+      "repo": "-Academic-Project-Finder-Portal",
+      "description": "Full stack portal to search and explore student projects across academic years."
+    }
   ],
-  "tools": ["py", "pytorch", "tensorflow", "sklearn", "opencv", "anaconda", "c", "cpp", "java", "linux", "git", "docker"]
+  "tools": [
+    "py",
+    "pytorch",
+    "tensorflow",
+    "sklearn",
+    "opencv",
+    "anaconda",
+    "c",
+    "cpp",
+    "java",
+    "linux",
+    "git",
+    "docker"
+  ]
 }

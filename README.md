@@ -1,50 +1,38 @@
-<div align="center">
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Anirudh Bharadwaj. ML engineer in the making / biomedical NLP / MSc @ Liverpool.">
+</p>
 
-<h3><code>anirudh@github ~ $ ./contributions.sh</code></h3>
-<img src="./contrib-heatmap.svg" width="860" alt="my contribution graph, refreshed every morning" />
+<p align="center">
+  <img src="assets/about.svg" width="100%" alt="I teach machines to read biology papers. Fine tuning BioBERT on virus host interactions. Next up: LLMs, RAG and agents. MSc student at the University of Liverpool. My dissertation fine tunes BioBERT to find viruses and hosts in research papers and work out how they interact. Before that I built a CNN that spots plant diseases from a photo of a leaf, and this year I&#x27;ve been running Spark, OpenMP and MPI jobs on the Barkla HPC cluster. Right now: fine tuning BioBERT and learning LLM agents.">
+</p>
 
-<br><br>
+<p align="center">
+  <img src="1797301786830_image.png" width="200" alt="3D me">
+</p>
 
-<h3><code>anirudh@github ~ $ whoami</code></h3>
-<table>
-  <tr>
-    <td valign="top"><img src="./ascii-portrait.svg" width="370" alt="ascii portrait" /></td>
-    <td valign="top"><img src="./info-card.svg" width="490" alt="neofetch style info card" /></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/Anirudh2002"><img src="assets/link-1.svg" width="32%" alt="GitHub Anirudh2002"></a>
+  <a href="https://huggingface.co/anirudh282002"><img src="assets/link-2.svg" width="32%" alt="Hugging Face anirudh282002"></a>
+  <a href="mailto:anirudhbharadwaj2002@gmail.com"><img src="assets/link-3.svg" width="32%" alt="Email say hi"></a>
+</p>
 
-<br>
+<p align="center">
+  <img src="assets/header-work.svg" width="100%" alt="Featured work">
+</p>
 
-<h3><code>anirudh@github ~ $ ls ~/projects</code></h3>
+<p align="center">
+  <a href="https://github.com/Anirudh2002/PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL"><img src="assets/project-1.svg" width="49%" alt="PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL: A CNN based on AlexNet that spots plant diseases from a single photo of a leaf."></a>
+  <a href="https://github.com/Anirudh2002/-Academic-Project-Finder-Portal"><img src="assets/project-2.svg" width="49%" alt="-Academic-Project-Finder-Portal: Full stack portal to search and explore student projects across academic years."></a>
+</p>
 
-<table>
-  <tr>
-    <td><code>biobert-virus-host/</code></td>
-    <td>Fine tuning BioBERT to find viruses and hosts in papers and how they interact. My MSc dissertation, private until it's marked.</td>
-  </tr>
-  <tr>
-    <td><a href="https://github.com/Anirudh2002/PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL"><code>plant-leaf-disease/</code></a></td>
-    <td>A CNN based on AlexNet that spots plant diseases from a photo of a leaf.</td>
-  </tr>
-  <tr>
-    <td><a href="https://github.com/Anirudh2002/-Academic-Project-Finder-Portal"><code>academic-project-finder/</code></a></td>
-    <td>Full stack portal for searching student projects across academic years.</td>
-  </tr>
-  <tr>
-    <td><code>parallel-disease-spread/</code></td>
-    <td>An outbreak simulation sped up with OpenMP and MPI on the Barkla cluster. Pushing it once it's tidied up.</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/tools.svg" width="100%" alt="Tools I use: py, pytorch, tensorflow, sklearn, opencv, anaconda, c, cpp, java, linux, git, docker">
+</p>
 
-<br>
+<p align="center">
+  <img src="profile/city-3d.svg" width="100%" alt="Anirudh2002's last 12 months of contributions as an animated 3D city, one building per day, with commits, pull requests, stars, forks, repos, best streak and top languages. Updated daily.">
+</p>
 
-<h3><code>anirudh@github ~ $ cat contact.txt</code></h3>
-
-<a href="mailto:anirudhbharadwaj2002@gmail.com"><img src="https://img.shields.io/badge/email-anirudhbharadwaj2002%40gmail.com-0d1117?style=flat-square&logo=gmail&logoColor=ff7b72&labelColor=161b22" /></a>
-<a href="https://huggingface.co/anirudh282002"><img src="https://img.shields.io/badge/hugging%20face-anirudh282002-0d1117?style=flat-square&logo=huggingface&logoColor=d29922&labelColor=161b22" /></a>
-
-<br><br>
-
-<sub><code>// the graph up top redraws itself every morning with a GitHub Action. everything here is plain SVG, no trackers.</code></sub>
-
-</div>
+<p align="center">
+  <img src="profile/runner.svg" width="100%" alt="A little boy runs across my contribution graph chasing a streak flame, lighting up every day with contributions. Updated daily.">
+</p>

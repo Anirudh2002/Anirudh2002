@@ -48,9 +48,15 @@
     },
     {
       "repo": "PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL",
-      "description": "A CNN based on AlexNet that spots plant diseases from a single photo of a leaf.",
+      "description": "A CNN that recognises 38 plant diseases from one photo of a leaf, 94.6% accurate.",
       "language": "Jupyter Notebook",
       "language_color": "#DA5B0B"
+    },
+    {
+      "repo": "academic-project-search-portal",
+      "description": "Search portal for my college's final-year projects: FastAPI and PostgreSQL full-text search.",
+      "language": "Python",
+      "language_color": "#3572A5"
     }
   ],
   "facts": [

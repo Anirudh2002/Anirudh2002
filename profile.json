@@ -54,7 +54,7 @@
     },
     {
       "repo": "academic-project-search-portal",
-      "description": "Search portal for my college's final-year projects: FastAPI and PostgreSQL full-text search.",
+      "description": "Internship project: search portal for a college's final-year projects with FastAPI and PostgreSQL.",
       "language": "Python",
       "language_color": "#3572A5"
     }

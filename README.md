@@ -27,7 +27,7 @@
 <p align="center">
   <a href="https://github.com/Anirudh2002/virus-host-interaction-extraction"><img src="assets/project-1.svg" width="49%" alt="virus-host-interaction-extraction: MSc dissertation: finding virus-host infection and resistance in biomedical papers with NLP."></a>
   <a href="https://github.com/Anirudh2002/PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL"><img src="assets/project-2.svg" width="49%" alt="PLANT-LEAF-DISEASE-DETECTION-USING-CNN-ALEXNET-MODEL: A CNN that recognises 38 plant diseases from one photo of a leaf, 94.6% accurate."></a>
-  <a href="https://github.com/Anirudh2002/academic-project-search-portal"><img src="assets/project-3.svg" width="49%" alt="academic-project-search-portal: Search portal for my college&#x27;s final-year projects: FastAPI and PostgreSQL full-text search."></a>
+  <a href="https://github.com/Anirudh2002/academic-project-search-portal"><img src="assets/project-3.svg" width="49%" alt="academic-project-search-portal: Internship project: search portal for a college&#x27;s final-year projects with FastAPI and PostgreSQL."></a>
 </p>
 
 <p align="center">

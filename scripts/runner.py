@@ -11,7 +11,8 @@ import sys
 from city import fetch, level
 
 P, S = 15, 12            # cell pitch, cell size
-GX, GY = 34, 62          # grid origin inside the panel
+GX, GY = 34, 78          # grid origin inside the panel
+LW = 30                  # room on the left for the Mon / Wed / Fri labels
 SPEED = 70.0             # px per second, a steady jog
 ACCENT = "#d7ff3c"       # set with --accent
 MONO = 'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"'
@@ -21,7 +22,7 @@ SKIN, HAIR, SHORTS, SHOE = "#f2c39b", "#2b1d16", "#2c3e8f", "#ffffff"
 def palette(accent):
     a = [int(accent[i:i + 2], 16) for i in (1, 3, 5)]
     base = (11, 18, 48)
-    return ["#ffffff"] + ["#" + "".join(f"{round(b + (x - b) * t):02x}" for x, b in zip(a, base)) for t in (.22, .42, .68)] + [accent]
+    return ["#ffffff"] + ["#" + "".join(f"{round(b + (x - b) * t):02x}" for x, b in zip(a, base)) for t in (.72, .82, .91)] + [accent]
 
 
 def streaks(weeks):
@@ -99,7 +100,7 @@ def render(weeks, total):
     cells = palette(ACCENT)
     n = len(weeks)
     grid_w = n * P - (P - S)
-    W = GX * 2 + grid_w + BADGE
+    W = GX * 2 + LW + grid_w + BADGE
     grid_bottom = GY + 7 * P - (P - S)
     lane = grid_bottom + 52
     H = lane + 54
@@ -120,7 +121,7 @@ def render(weeks, total):
          f'aria-label="A little boy runs across the contribution graph chasing a streak flame. Days with contributions light up as he passes.">',
          '<defs><linearGradient id="sky" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#161c4e"/><stop offset=".6" stop-color="#0b1030"/><stop offset="1" stop-color="#060a16"/></linearGradient>'
          f'<radialGradient id="glow"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/></radialGradient>'
-         f'<clipPath id="panel"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>',
+         f'<filter id="cellglow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="panel"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>',
          f'<g clip-path="url(#panel)"><rect width="{W}" height="{H}" fill="url(#sky)"/>']
 
     # drifting background dots, like the other panels
@@ -131,14 +132,42 @@ def render(weeks, total):
 
     # contribution grid; active days flash as the boy runs under their column
     for (c, r), cnt in days.items():
-        x, y = GX + c * P, GY + r * P
+        x, y = GX + LW + c * P, GY + r * P
         if not cnt:
             o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="#ffffff" fill-opacity=".05"/>')
             continue
-        o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="{cells[level(cnt)]}"/>')
         k = min(max((x + S / 2 - start) / SPEED / T, 0.001), .98)
+        lv = level(cnt)
+        # the day stays dim until the boy runs past, then it glows and stays lit
+        o.append(f'<g opacity=".3"><animate attributeName="opacity" values=".3;.3;1;1" keyTimes="0;{k:.4f};{min(k + .008, .99):.4f};1" dur="{T:.2f}s" repeatCount="indefinite"/>'
+                 f'<rect x="{x - 3}" y="{y - 3}" width="{S + 6}" height="{S + 6}" rx="5" fill="{ACCENT}" opacity=".55" filter="url(#cellglow)"/>'
+                 f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="{cells[lv]}"/></g>')
         o.append(f'<rect x="{x - 2}" y="{y - 2}" width="{S + 4}" height="{S + 4}" rx="4" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0">'
                  f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;{k:.4f};{min(k + .01, .99):.4f};{min(k + .06, .995):.4f};1" dur="{T:.2f}s" repeatCount="indefinite"/></rect>')
+
+    # today's cell: a pulsing ring, so the newest day always stands out
+    last_c = len(weeks) - 1
+    last_day = weeks[-1]["contributionDays"][-1]
+    tx, ty = GX + LW + last_c * P, GY + last_day["weekday"] * P
+    ring = ACCENT if last_day["contributionCount"] else "#8f9bc4"
+    o.append(f'<rect x="{tx - 3}" y="{ty - 3}" width="{S + 6}" height="{S + 6}" rx="5" fill="none" stroke="{ring}" stroke-width="1.6">'
+             f'<animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></rect>')
+    o.append(f'<text x="{tx + S / 2}" y="{GY - 22}" {MONO} font-size="10" fill="{ring}" text-anchor="middle">today</text>')
+
+    # GitHub-style labels: month names over the first week of each month, Mon / Wed / Fri on the left
+    prev_month, last_x = None, -99
+    for c, wk in enumerate(weeks):
+        first = dt.date.fromisoformat(wk["contributionDays"][0]["date"])
+        if wk["contributionDays"][0]["weekday"] != 0 and c != 0:
+            continue
+        if first.month != prev_month:
+            x = GX + LW + c * P
+            if x - last_x >= 3 * P and not (c == 0 and first.day > 14):
+                o.append(f'<text x="{x}" y="{GY - 8}" {MONO} font-size="10" fill="#8f9bc4">{first:%b}</text>')
+                last_x = x
+            prev_month = first.month
+    for r, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        o.append(f'<text x="{GX}" y="{GY + r * P + S - 2}" {MONO} font-size="10" fill="#8f9bc4">{name}</text>')
 
     # running track
     o.append(f'<line x1="{GX}" y1="{lane + 19}" x2="{W - GX}" y2="{lane + 19}" stroke="#ffffff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="10 8">'
@@ -157,7 +186,7 @@ def render(weeks, total):
                  f'<animateTransform attributeName="transform" type="translate" {move}/></g>')
     o.append(f'<g><g transform="scale(1.3)">{boy(stride)}</g><animateTransform attributeName="transform" type="translate" {move}/></g>')
 
-    o.append(badge(GX + grid_w + BADGE / 2 + 4, GY + 3.5 * P + 4, cur, best))
+    o.append(badge(GX + LW + grid_w + BADGE / 2 + 4, GY + 3.5 * P + 4, cur, best))
     o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/streak-chaser</text>')
     o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#8f9bc4" text-anchor="end">he lights up every day I ship. the streak keeps running.</text>')
     o.append(f'<text x="{GX}" y="{H - 16}" {MONO} font-size="12" fill="#8f9bc4">{active} active days · {total:,} contributions · streak {cur}d · best {best}d</text>')
